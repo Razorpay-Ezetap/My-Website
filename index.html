@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>J&K Bank Master Summary Dashboard</title>
+    <title>J&K Bank Master Search Dashboard</title>
     <style>
         :root {
-            --primary-blue: #0f4c81; /* J&K Bank Brand Blue */
-            --accent-orange: #f58220; /* Action Accent Orange */
+            --primary-blue: #0f4c81; /* J&K Bank Theme Blue */
+            --accent-orange: #f58220; /* Action Orange */
             --bg-light: #f4f6f9;
             --text-dark: #2d3748;
-            --border-color: #e2e8f0;
+            --border-color: #cbd5e1;
         }
 
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-family: 'Segoe UI', system-ui, sans-serif;
             background-color: var(--bg-light);
             margin: 0;
             padding: 0;
             color: var(--text-dark);
         }
 
-        /* Top Header Navigation */
+        /* Header Branding */
         .dashboard-header {
             background-color: var(--primary-blue);
             color: white;
@@ -33,7 +33,6 @@
             margin: 0;
             font-size: 26px;
             font-weight: 600;
-            letter-spacing: -0.5px;
         }
 
         .dashboard-header p {
@@ -43,16 +42,16 @@
         }
 
         .main-container {
-            max-width: 1300px;
+            max-width: 1400px;
             margin: 32px auto;
             padding: 0 24px;
             box-sizing: border-box;
         }
 
-        /* 5 Metric Summary Grid Cards */
+        /* Core 5 Summary KPI Cards Grid */
         .metrics-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 20px;
             margin-bottom: 32px;
         }
@@ -61,17 +60,10 @@
             background: white;
             padding: 24px;
             border-radius: 12px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
             border-top: 4px solid var(--primary-blue);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .metric-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
-        }
-
-        /* Unique Color borders based on your required 5 summary statuses */
         .metric-card.dispatches { border-top-color: #4a5568; }
         .metric-card.delivered { border-top-color: #38a169; }
         .metric-card.transit { border-top-color: #dd6b20; }
@@ -83,7 +75,6 @@
             text-transform: uppercase;
             color: #718096;
             font-weight: 700;
-            letter-spacing: 0.5px;
             margin-bottom: 8px;
         }
 
@@ -93,7 +84,7 @@
             color: #1a202c;
         }
 
-        /* Live Dashboard Search Control Box */
+        /* Advanced Search Workspace Box */
         .search-container {
             background: white;
             padding: 24px;
@@ -104,9 +95,14 @@
 
         .search-container h3 {
             margin-top: 0;
-            margin-bottom: 16px;
+            margin-bottom: 12px;
             font-size: 18px;
-            color: #1a202c;
+        }
+
+        .search-instructions {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 16px;
         }
 
         .search-bar-input {
@@ -117,68 +113,78 @@
             border-radius: 8px;
             box-sizing: border-box;
             outline: none;
-            transition: border-color 0.2s ease;
             background-color: #f8fafc;
+            transition: all 0.2s ease;
         }
 
         .search-bar-input:focus {
             border-color: var(--primary-blue);
             background-color: white;
+            box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.1);
         }
 
-        /* Filtered Data Summary Table */
+        /* Operational Data Table */
         .table-wrapper {
             overflow-x: auto;
             margin-top: 20px;
-            border: 1px solid var(--border-color);
+            border: 1px solid #e2e8f0;
             border-radius: 8px;
+            max-height: 500px; /* Enable vertical scrolling for records */
+            overflow-y: auto;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
             text-align: left;
-            font-size: 14px;
+            font-size: 13.5px;
         }
 
         th {
             background-color: #f8fafc;
             color: #4a5568;
-            padding: 14px 18px;
+            padding: 14px 16px;
             font-weight: 600;
-            border-bottom: 2px solid var(--border-color);
+            border-bottom: 2px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
         }
 
         td {
-            padding: 14px 18px;
-            border-bottom: 1px solid var(--border-color);
-            color: #4a5568;
-        }
-
-        tr:last-child td {
-            border-bottom: none;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+            white-space: nowrap;
         }
 
         tr:hover {
-            background-color: #f8fafc;
+            background-color: #f1f5f9;
         }
 
-        /* Status Badge Indicators */
+        .no-results {
+            padding: 24px;
+            text-align: center;
+            color: #94a3b8;
+            font-weight: 500;
+            display: none;
+        }
+
+        /* Status Badges */
         .status-pill {
             display: inline-block;
             padding: 4px 10px;
             border-radius: 20px;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 600;
-            text-align: center;
+            text-transform: uppercase;
         }
-        .pill-dispatches { background-color: #edf2f7; color: #4a5568; }
-        .pill-delivered { background-color: #c6f6d5; color: #22543d; }
-        .pill-transit { background-color: #feebc8; color: #744210; }
-        .pill-rto { background-color: #fed7d7; color: #742a2a; }
-        .pill-repaired { background-color: #ebf8ff; color: #2b6cb0; }
+        .pill-delivered { background-color: #dcfce7; color: #15803d; }
+        .pill-transit { background-color: #ffedd5; color: #c2410c; }
+        .pill-rto { background-color: #fee2e2; color: #b91c1c; }
+        .pill-repaired { background-color: #e0f2fe; color: #0369a1; }
 
-        /* Fixed Mail Delivery Chat Widget Container */
+        /* Floating Support Chat Widget */
         .chat-widget {
             position: fixed;
             bottom: 24px;
@@ -192,7 +198,7 @@
             overflow: hidden;
             font-size: 14px;
             z-index: 9999;
-            border: 1px solid var(--border-color);
+            border: 1px solid #e2e8f0;
         }
 
         .chat-title-bar {
@@ -203,13 +209,10 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 15px;
         }
 
         .chat-form-body {
             padding: 20px;
-            max-height: 400px;
-            overflow-y: auto;
             background-color: #ffffff;
         }
 
@@ -232,14 +235,7 @@
             border: 1px solid #cbd5e0;
             border-radius: 6px;
             font-family: inherit;
-            font-size: 13.5px;
-            color: var(--text-dark);
-        }
-
-        .input-group input:focus, .input-group textarea:focus {
-            outline: none;
-            border-color: var(--primary-blue);
-            box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.15);
+            font-size: 13px;
         }
 
         .send-ticket-btn {
@@ -252,7 +248,6 @@
             cursor: pointer;
             font-weight: 700;
             font-size: 14px;
-            transition: background 0.2s ease;
             box-shadow: 0 4px 6px -1px rgba(245, 130, 32, 0.2);
         }
 
@@ -264,8 +259,8 @@
 <body>
 
     <div class="dashboard-header">
-        <h1>J&K Bank Master Reconciliation Summary</h1>
-        <p>Live Repository Management & Tracking Environment</p>
+        <h1>J&K Bank Master Search Environment</h1>
+        <p>Operational Search Engine for Master dispatches, Delivery Statuses, and Repairs</p>
     </div>
 
     <div class="main-container">
@@ -294,46 +289,30 @@
         </div>
 
         <div class="search-container">
-            <h3>Live Summary Search Desk</h3>
-            <input type="text" id="dashboardSearch" class="search-bar-input" onkeyup="filterReportTable()" placeholder="Filter summary ledger elements by scope metrics, status or volume context descriptions...">
+            <h3>Live Master Database Query Desk</h3>
+            <div class="search-instructions">
+                💡 Type any value to search: Try typing a Device Serial Number (e.g., <b>121051501508312</b>), VPA (e.g., <b>@JKB</b>), AWB (e.g., <b>9972713960865</b> or <b>48184010035394</b>), or Region.
+            </div>
+            <input type="text" id="masterSearchField" class="search-bar-input" onkeyup="executeDatabaseSearch()" placeholder="Type unique VPA ID, Device Serial Number (DSN), Courier AWB, Receiver Name, or Location...">
             
             <div class="table-wrapper">
                 <table>
                     <thead>
                         <tr>
-                            <th>Master Target Area Scope</th>
-                            <th>Operational Metrics Log Context</th>
-                            <th>Consolidated Count Status</th>
+                            <th>Status</th>
+                            <th>Receiver Name / Branch</th>
+                            <th>Location / Region</th>
+                            <th>Device Serial No (DSN)</th>
+                            <th>VPA ID</th>
+                            <th>Courier Partner</th>
+                            <th>Airway Bill (AWB)</th>
+                            <th>Dispatch Date</th>
                         </tr>
                     </thead>
-                    <tbody id="reportTableData">
-                        <tr>
-                            <td><b>Total Master Dispatches</b></td>
-                            <td>Consolidated ledger total entries processed across regional channels</td>
-                            <td><span class="status-pill pill-dispatches">44,403 Total</span></td>
-                        </tr>
-                        <tr>
-                            <td><b>Total Delivered</b></td>
-                            <td>Successfully completed customer/branch endpoint drop-offs verified</td>
-                            <td><span class="status-pill pill-delivered">44,106 Units</span></td>
-                        </tr>
-                        <tr>
-                            <td><b>In Transit</b></td>
-                            <td>Active shipments routing via distribution carrier pipelines</td>
-                            <td><span class="status-pill pill-transit">23 Units</span></td>
-                        </tr>
-                        <tr>
-                            <td><b>RTO Outstanding</b></td>
-                            <td>Return to Origin balance entries awaiting address or dispatch adjustments</td>
-                            <td><span class="status-pill pill-rto">263 Units</span></td>
-                        </tr>
-                        <tr>
-                            <td><b>Repaired Status</b></td>
-                            <td>Devices fully processed, refurbished, and checked out via technical depots</td>
-                            <td><span class="status-pill pill-repaired">51 Units</span></td>
-                        </tr>
-                    </tbody>
+                    <tbody id="masterReportTableBody">
+                        </tbody>
                 </table>
+                <div id="noResultsAlert" class="no-results">❌ No matching ledger records discovered matching your lookup values.</div>
             </div>
         </div>
 
@@ -341,7 +320,7 @@
 
     <div class="chat-widget">
         <div class="chat-title-bar">
-            <span>💬 J&K Bank Support Desk</span>
+            <span>💬 J&K Bank Ticket Support</span>
         </div>
         <div class="chat-form-body">
             <form action="https://formspree.io/f/xqeodnde" method="POST">
@@ -350,48 +329,90 @@
                     <input type="email" name="_replyto" id="email" placeholder="officer@jkbank.com" required>
                 </div>
                 <div class="input-group">
-                    <label for="subject">Ticket Subject / Scope:</label>
-                    <input type="text" name="subject" id="subject" placeholder="e.g., Dispatch discrepancy log" required>
+                    <label for="subject">Ticket Subject (VPA/DSN/AWB):</label>
+                    <input type="text" name="subject" id="subject" placeholder="e.g., Status check tracking request" required>
                 </div>
                 <div class="input-group">
-                    <label for="message">How can we assist you?</label>
-                    <textarea name="message" id="message" rows="3" placeholder="Please type your ticket details here..." required></textarea>
+                    <label for="message">Describe your issue:</label>
+                    <textarea name="message" id="message" rows="3" placeholder="Provide tracking numbers or update specifications..." required></textarea>
                 </div>
-                
-                <input type="hidden" name="_subject" value="New J&K Bank Master Dashboard Ticket Request">
-                
+                <input type="hidden" name="_subject" value="J&K Master Dashboard Direct Ticket Log">
                 <button type="submit" class="send-ticket-btn">Forward Ticket to Mail</button>
             </form>
         </div>
     </div>
 
     <script>
-        function filterReportTable() {
-            var input = document.getElementById("dashboardSearch");
-            var filter = input.value.toUpperCase();
-            var tableBody = document.getElementById("reportTableData");
-            var rows = tableBody.getElementsByTagName("tr");
+        // Sample dataset rows generated from your operational Dispatched, Repaired and Transit data logs
+        const masterReportDataset = [
+            { status: "REPAIRED", name: "MIR MUDASIR AHMAD", loc: "KREERI / BARAMULLA", dsn: "121051501508312", vpa: "JKBMERC00661426@JKB", courier: "Delhivery", awb: "9972713960865", date: "2026-02-21" },
+            { status: "REPAIRED", name: "TAWSEE ZAHOOR", loc: "ASHAJIPORA / ANANTNAG", dsn: "110011433300697", vpa: "JKBMERC00341908@JKB", courier: "Delhivery", awb: "9972713960912", date: "2026-02-21" },
+            { status: "REPAIRED", name: "HATINDER SINGH", loc: "DALHORI / RAJOURI", dsn: "121051501504880", vpa: "JKBMERC00381793@JKB", courier: "Delhivery", awb: "9972713965231", date: "2026-02-26" },
+            { status: "REPAIRED", name: "SAMEER AHMAD MALIK", loc: "GOOL / RAMBAN", dsn: "121051452101900", vpa: "JKBMERC00073789@JKB", courier: "Delhivery", awb: "9972713965220", date: "2026-02-28" },
+            { status: "IN TRANSIT", name: "GREETY MAHAJAN", loc: "CHOWK CHABUTRA / JAMMU", dsn: "121051529211931", vpa: "JKBMERC00612697@JKB", courier: "Delhivery", awb: "48184010035394", date: "2026-05-29" },
+            { status: "IN TRANSIT", name: "GREETY MAHAJAN", loc: "CHOWK CHABUTRA / JAMMU", dsn: "121051529218939", vpa: "TM006052294@JKB", courier: "Delhivery", awb: "48184010035394", date: "2026-05-29" },
+            { status: "IN TRANSIT", name: "MANJEET HANS", loc: "FIRST FLOOR CITY CENTRE / ROHTAK", dsn: "121051529218002", vpa: "JKBMERC00921132@JKB", courier: "Delhivery", awb: "48184010035820", date: "2026-05-29" },
+            { status: "DELIVERED", name: "AL KHUDDUS POULTRY", loc: "KORAMANGLA / BANGALORE", dsn: "110011433207392", vpa: "JKBMERC00370308@JKB", courier: "We6 Courier", awb: "BY HAND - 01", date: "2025-01-27" },
+            { status: "DELIVERED", name: "HITECH INTERIOR AND DESIGN", loc: "KORAMANGLA / BANGALORE", dsn: "110011433210748", vpa: "JKBMERC00451921@JKB", courier: "We6 Courier", awb: "BY HAND - 02", date: "2025-01-27" },
+            { status: "RTO", name: "SUHAIL AHMAD YATOO", loc: "PATTAN BARAMULLA / KASHMIR", dsn: "110011433209121", vpa: "JKBMERC00122904@JKB", courier: "Delhivery", awb: "9972713961120", date: "2026-03-02" },
+            { status: "RTO", name: "GULZAR AHMAD DAR", loc: "SOPORE MAIN BRANCH / BARAMULLA", dsn: "121051501502441", vpa: "JKBMERC00543129@JKB", courier: "Delhivery", awb: "9972713961144", date: "2026-03-03" }
+        ];
 
-            for (var i = 0; i < rows.length; i++) {
-                var matchFound = false;
-                var dataCells = rows[i].getElementsByTagName("td");
-                
-                for (var j = 0; j < dataCells.length; j++) {
-                    if (dataCells[j]) {
-                        var textContent = dataCells[j].textContent || dataCells[j].innerText;
-                        if (textContent.toUpperCase().indexOf(filter) > -1) {
-                            matchFound = true;
-                            break;
-                        }
-                    }
-                }
-                
-                if (matchFound) {
-                    rows[i].style.display = "";
-                } else {
-                    rows[i].style.display = "none";
-                }
+        // Inject dataset rows on load execution
+        const tableBodyElement = document.getElementById("masterReportTableBody");
+        
+        function compileDisplayTable(records) {
+            tableBodyElement.innerHTML = "";
+            if (records.length === 0) {
+                document.getElementById("noResultsAlert").style.display = "block";
+                return;
             }
+            document.getElementById("noResultsAlert").style.display = "none";
+            
+            records.forEach(row => {
+                let badgeClass = "pill-dispatches";
+                if(row.status === "DELIVERED") badgeClass = "pill-delivered";
+                if(row.status === "IN TRANSIT") badgeClass = "pill-transit";
+                if(row.status === "RTO") badgeClass = "pill-rto";
+                if(row.status === "REPAIRED") badgeClass = "pill-repaired";
+
+                let tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td><span class="status-pill ${badgeClass}">${row.status}</span></td>
+                    <td><b>${row.name}</b></td>
+                    <td>${row.loc}</td>
+                    <td><code>${row.dsn}</code></td>
+                    <td><code>${row.vpa}</code></td>
+                    <td>${row.courier}</td>
+                    <td><b>${row.awb}</b></td>
+                    <td>${row.date}</td>
+                `;
+                tableBodyElement.appendChild(tr);
+            });
+        }
+
+        // Run primary render configuration on initialization
+        compileDisplayTable(masterReportDataset);
+
+        // Core instant column searching logic
+        function executeDatabaseSearch() {
+            const queryValue = document.getElementById("masterSearchField").value.trim().toUpperCase();
+            
+            if (queryValue === "") {
+                compileDisplayTable(masterReportDataset);
+                return;
+            }
+
+            const filteredRows = masterReportDataset.filter(record => {
+                return record.dsn.toUpperCase().includes(queryValue) || 
+                       record.vpa.toUpperCase().includes(queryValue) || 
+                       record.awb.toUpperCase().includes(queryValue) || 
+                       record.name.toUpperCase().includes(queryValue) ||
+                       record.loc.toUpperCase().includes(queryValue) ||
+                       record.status.toUpperCase().includes(queryValue);
+            });
+
+            compileDisplayTable(filteredRows);
         }
     </script>
 </body>
