@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 40px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        h1 { color: #333; }
+        
+        /* Chat Box Widget Floating Styles */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            font-size: 14px;
+        }
+        .chat-header {
+            background: #007bff;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-body {
+            padding: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .submit-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .submit-btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Welcome to Your Website</h1>
+        <p>This is a live server-hosted website. Look at the bottom right corner to find your ticketing chat box!</p>
+    </div>
+
+    <div class="chat-widget">
+        <div class="chat-header">
+            <span>💬 Submit a Support Ticket</span>
+        </div>
+        <div class="chat-body">
+            <form action="https://formspree.io/f/xqeodnde" method="POST">
+                <div class="form-group">
+                    <label for="email">Your Email Address:</label>
+                    <input type="email" name="_replyto" id="email" placeholder="name@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Ticket Subject:</label>
+                    <input type="text" name="subject" id="subject" placeholder="What's going on?" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">How can we help?</label>
+                    <textarea name="message" id="message" rows="4" placeholder="Describe your issue..." required></textarea>
+                </div>
+                <input type="hidden" name="_subject" value="New Website Support Ticket!">
+                <button type="submit" class="submit-btn">Send Ticket</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
